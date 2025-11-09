@@ -1,0 +1,33 @@
+mqtt:
+  broker_host: localhost
+  broker_port: 1883
+  client_id: hyper2000-monitor
+  username: hyper2000-monitor
+  password: changeme
+  topics:
+    - /gDa3tb/foobar/log
+    # - /gDa3tb/foobar/properties/report
+  qos: 1
+
+monitor:
+  threshold: 3m
+  check_interval: 1m
+
+device:
+  mac: 00:01:02:03:04:05
+
+openwrt:
+  host: 192.168.1.1
+  wifi_interface: phy0-ap0
+  ssh_key_path: /run/secrets/openwrt_ssh_key
+  ssh_user: root
+  ssh_port: 22
+
+backoff:
+  initial: 1s
+  multiplier: 2
+  max: 5m
+  jitter: true
+
+logging:
+  level: info

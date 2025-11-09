@@ -1,0 +1,38 @@
+version: "3.9"
+
+services:
+  hyper2000-monitor:
+    build: .
+    image: hyper2000-monitor:dev
+    depends_on:
+      - mqtt
+    environment:
+      MQTT_BROKER_HOST: mqtt
+      MQTT_BROKER_PORT: "1883"
+      MQTT_CLIENT_ID: hyper2000-monitor
+      MQTT_USERNAME: monitor
+      MQTT_PASSWORD_FILE: /run/secrets/mqtt_password
+      MQTT_TOPICS: hyper2000/+/status
+      DEVICE_MAC: AA:BB:CC:DD:EE:FF
+      THRESHOLD_SECONDS: "300"
+      CHECK_INTERVAL_SECONDS: "60"
+      OPENWRT_HOST: openwrt
+      OPENWRT_WIFI_IFACE: phy0-ap0
+      LOG_LEVEL: debug
+    secrets:
+      - mqtt_password
+    volumes:
+      - ./secrets:/run/secrets:ro
+    restart: unless-stopped
+
+  mqtt:
+    image: eclipse-mosquitto:2.0
+    ports:
+      - "1883:1883"
+    volumes:
+      - ./docker/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+    restart: unless-stopped
+
+secrets:
+  mqtt_password:
+    file: ./secrets/mqtt_password
